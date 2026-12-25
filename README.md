@@ -16,6 +16,7 @@
 
 - **[Live demo](https://hearwood.vercel.app)**: runs in the browser, no account, no install
 - **[Demo video](https://youtu.be/PLcqpkckdgM)** (2 min 9 s)
+- **[Devpost submission](https://devpost.com/software/hearwood)**: write-up and gallery
 - Built from scratch during **[SLAY HACKS 2026](https://slayy-hacks.devpost.com/)** (Devpost)
 
 ## The problem
