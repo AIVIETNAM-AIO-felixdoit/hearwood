@@ -1,0 +1,4 @@
+scripts/training
+tests
+dist
+*.local

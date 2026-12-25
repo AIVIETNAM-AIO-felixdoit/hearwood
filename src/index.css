@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/familjen-grotesk';
+@import '@fontsource-variable/literata';
+@import '@fontsource-variable/literata/wght-italic.css';
+
+@theme {
+  --color-mist: #dfeae4;
+  --color-veil: #c3d6ce;
+  --color-pine: #12362e;
+  --color-bark: #3d5a50;
+  --color-macaw: #c42b36;
+  --color-pollen: #f3b71e;
+  --font-sans: 'Familjen Grotesk Variable', system-ui, sans-serif;
+  --font-plate: 'Literata Variable', Georgia, serif;
+}
+html, body, #root { height: 100%; }
+body { background: #8ba4ae; color: var(--color-pine); font-family: var(--font-sans); overflow: hidden; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-pollen); outline-offset: 3px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+.leaf-panel { background: color-mix(in oklab, var(--color-mist) 93%, transparent); backdrop-filter: blur(14px); }
+.scroll { scrollbar-width: thin; scrollbar-color: #8fa9a0 transparent; }
+@keyframes rise { from { transform: translateY(14px); opacity: 0 } }
+@keyframes slide { from { transform: translateX(28px); opacity: 0 } }
+.rise { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+.slide { animation: slide .4s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .rise, .slide { animation: none } }

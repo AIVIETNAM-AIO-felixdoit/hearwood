@@ -1,0 +1,18 @@
+// Development helper: walks through every screen and saves pictures. node scripts/tour.mjs out-prefix
+import { chromium } from 'playwright'
+const out = process.argv[2], b = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-position=-2400,0', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
+const p = await b.newPage({ viewport: { width: 1440, height: 810 } })
+p.on('console', (m) => m.type() === 'error' && console.log(m.text().slice(0, 300))); p.on('pageerror', (e) => console.log('pageerror', e.message))
+const shot = (n) => p.screenshot({ path: `${out}-${n}.png` }), seek = (t) => p.evaluate((t) => window.hearwood.player.seek(t), t)
+await p.goto('http://localhost:5173'); await p.waitForTimeout(3000); await shot('1start')
+await p.getByRole('button', { name: 'How it works' }).click(); await p.waitForTimeout(500); await shot('2about'); await p.getByRole('button', { name: 'Close' }).click()
+await p.getByRole('button', { name: /with a chainsaw/ }).click(); await p.getByLabel('Pause').waitFor()
+await seek(70); await p.waitForTimeout(4500); await shot('3fall')
+await p.getByRole('button', { name: 'Field report' }).click(); await p.waitForTimeout(700); await shot('4report')
+await p.getByRole('button', { name: 'Write the report' }).click(); await p.waitForTimeout(1500); console.log('report without key:', await p.getByRole('alert').textContent())
+await p.getByRole('button', { name: 'Start over' }).click(); await p.getByRole('button', { name: /Play an Amazon/ }).click(); await p.getByLabel('Pause').waitFor(); await seek(100)
+await p.getByRole('button', { name: /species$/ }).click(); await p.waitForTimeout(600); await p.locator('aside li button').first().click(); await p.waitForTimeout(2500); await shot('5card')
+await p.getByRole('button', { name: 'Hear this call' }).click(); await p.waitForTimeout(500); console.log('clip playing:', await p.getByRole('button', { name: 'Stop', exact: true }).isVisible())
+await p.setViewportSize({ width: 390, height: 844 }); await p.getByLabel('Close').click(); await p.getByLabel('Play').click(); await p.waitForTimeout(2000); await shot('6phone')
+await p.getByRole('button', { name: 'Start over' }).click(); await p.waitForTimeout(1200); await shot('7phonestart')
+await b.close()
