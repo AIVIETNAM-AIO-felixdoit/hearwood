@@ -7,6 +7,7 @@
 **Hearwood turns a wild sound recording into a 3D forest you can walk through, so that rangers, teachers and volunteers can see which animals called, when, and how sure the AI is.**
 
 [![Live demo](https://img.shields.io/badge/demo-hearwood.vercel.app-12362e)](https://hearwood.vercel.app)
+[![Demo video](https://img.shields.io/badge/video-2%20min%209%20s-c42b36?logo=youtube)](https://youtu.be/PLcqpkckdgM)
 [![Perch v2](https://img.shields.io/badge/model-Perch%20v2-1f7a5a)](https://www.kaggle.com/models/google/bird-vocalization-classifier)
 [![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?logo=threedotjs)](https://threejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -14,6 +15,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-f3b71e)](LICENSE)
 
 - **[Live demo](https://hearwood.vercel.app)**: runs in the browser, no account, no install
+- **[Demo video](https://youtu.be/PLcqpkckdgM)** (2 min 9 s)
 - Built from scratch during **[SLAY HACKS 2026](https://slayy-hacks.devpost.com/)** (Devpost)
 
 ## The problem
